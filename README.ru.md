@@ -1,4 +1,12 @@
+<div align="center">
+
 # ai-assistant
+
+<!-- Language selector menu -->
+<a href="README.md"><img src="https://img.shields.io/badge/lang-en-red?style=flat&logo=readthedocs&logoColor=white" alt="English"></a>
+<a href="README.ru.md"><img src="https://img.shields.io/badge/lang-ru-blue?style=flat&logo=readthedocs&logoColor=white" alt="Русский"></a>
+
+</div>
 
 [English](README.md) | **Русский**
 
