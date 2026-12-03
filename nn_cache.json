@@ -1,0 +1,50 @@
+{
+  "напиши функцию приветствия": {
+    "query": "напиши функцию приветствия",
+    "answer": "def hello():\n    print(\"привет, мир!\")",
+    "source": "gold",
+    "cached_at": "2026-12-03 15:35:18"
+  },
+  "покажи факториал": {
+    "query": "покажи факториал",
+    "answer": "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)",
+    "source": "gold",
+    "cached_at": "2026-12-03 15:35:18"
+  },
+  "как посчитать числа фибоначчи ": {
+    "query": "как посчитать числа фибоначчи?",
+    "answer": "def fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a",
+    "source": "gold",
+    "cached_at": "2026-12-03 15:35:18"
+  },
+  "напиши цикл for": {
+    "query": "напиши цикл for",
+    "answer": "for i in range(10):\n    print(i)",
+    "source": "gold",
+    "cached_at": "2026-12-03 15:35:18"
+  },
+  "сделай реверс строки": {
+    "query": "сделай реверс строки",
+    "answer": "def reverse(s):\n    return s[::-1]",
+    "source": "gold",
+    "cached_at": "2026-12-03 15:35:18"
+  },
+  "пример словаря": {
+    "query": "пример словаря",
+    "answer": "d = {\"a\": 1, \"b\": 2}\nfor k, v in d.items():\n    print(k, v)",
+    "source": "gold",
+    "cached_at": "2026-12-03 15:35:18"
+  },
+  "напиши сортировку списка": {
+    "query": "напиши сортировку списка",
+    "answer": "10:\n                        m = x + + b\n\ndef fib(n):\n                m = v\n    r",
+    "source": "network",
+    "cached_at": "2026-12-03 15:35:18"
+  },
+  "удалить дубликаты из списка": {
+    "query": "удалить дубликаты из списка",
+    "answer": "               m = v\n    return a + b\n\ndef fact(n):\n    print(i)\n\nx = [1, 2, 3]\n",
+    "source": "network",
+    "cached_at": "2026-12-03 15:35:18"
+  }
+}
