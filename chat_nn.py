@@ -11,10 +11,12 @@
   2. Крошечный словарь (~30 символов) и ~2 тысячи параметров
   3. ~60 эпох по маленькому тексту диалога — обучение < секунды
 
-Лог разговора пишется в chat_log.txt
+Лог разговора пишется в all_logs.txt (секция ЧАТ-НЕЙРОСЕТЬ)
 """
 
 import os
+# Единый объединённый лог проекта
+ALL_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "all_logs.txt")
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 
@@ -176,6 +178,7 @@ if __name__ == "__main__":
         log(f"Сеть : {reply if reply else '(пусто)'}")
         log("")
 
-    with open("chat_log.txt", "w", encoding="utf-8") as f:
+    with open(ALL_LOG, "a", encoding="utf-8") as f:
+        f.write("\n########## ЧАТ-НЕЙРОСЕТЬ (разговор) ##########\n")
         f.write("\n".join(log_lines) + "\n")
-    print("[лог сохранён в chat_log.txt]")
+    print("[лог сохранён в all_logs.txt (секция ЧАТ-НЕЙРОСЕТЬ)]")

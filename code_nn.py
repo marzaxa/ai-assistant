@@ -7,10 +7,12 @@
   2. Малая архитектура (~10 тыс. параметров)
   3. Мини-батчи + truncated BPTT
 
-Лог разговора пишется в code_log.txt
+Лог разговора пишется в all_logs.txt (секция КОДЯЩАЯ СЕТЬ)
 """
 
 import os
+# Единый объединённый лог проекта
+ALL_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "all_logs.txt")
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 
@@ -215,6 +217,7 @@ for q, seed in PROMPTS:
     lines.append("")
 
 log_text = "\n".join(lines)
-with open("code_log.txt", "w", encoding="utf-8") as f:
+with open(ALL_LOG, "a", encoding="utf-8") as f:
+    f.write("\n########## КОДЯЩАЯ НЕЙРОСЕТЬ (обучение на Xeon) ##########\n")
     f.write(log_text)
 print(log_text)

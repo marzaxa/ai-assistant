@@ -14,10 +14,12 @@
 4. Плюс предзаполняем кэш эталонными ответами (правильный код из
    обучающего датасета), чтобы на типовые вопросы выдавался верный код.
 
-Лог разговора пишется в cache_log.txt
+Лог разговора пишется в all_logs.txt
 """
 
 import os
+# Единый объединённый лог проекта
+ALL_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "all_logs.txt")
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 
@@ -165,9 +167,10 @@ def main():
     log("  Повторные запросы обслуживаются за доли миллисекунды без обращения к модели,")
     log("  то есть нагрузка на компьютер стремится к нулю.")
 
-    with open("/workspace/cache_log.txt", "w", encoding="utf-8") as f:
+    with open(ALL_LOG, "a", encoding="utf-8") as f:
+        f.write("\n########## КЭШ НЕЙРОСЕТИ ##########\n")
         f.write("\n".join(lines) + "\n")
-    print("\n[ЛОГ] сохранён в /workspace/cache_log.txt")
+    print("\n[ЛОГ] сохранён в /workspace/all_logs.txt")
 
 
 if __name__ == "__main__":
