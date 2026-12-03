@@ -50,8 +50,17 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 BASE = os.path.dirname(os.path.abspath(__file__))
 DEVICES_FILE = os.path.join(BASE, "allowed_devices.json")   # белый список
 WEIGHTS_FILE = os.path.join(BASE, "nn_weights.npz")         # сохранённая нейросеть
-ACCESS_LOG = os.path.join(BASE, "access_log.txt")
-SECURITY_LOG = os.path.join(BASE, "security_log.txt")
+# Все логи проекта пишутся в один объединённый файл all_logs.txt
+ALL_LOG = os.path.join(BASE, "all_logs.txt")
+ACCESS_LOG = ALL_LOG
+SECURITY_LOG = ALL_LOG
+
+def _append_combined(tag, lines):
+    """Добавляет блок строк в объединённый лог all_logs.txt."""
+    with open(ALL_LOG, "a", encoding="utf-8") as f:
+        f.write(f"\n########## {tag} ##########\n")
+        for ln in lines:
+            f.write(ln.rstrip("\n") + "\n")
 HOST = os.environ.get("NN_HOST", "0.0.0.0")   # 0.0.0.0 — доступен из домашней сети (для телефона)
 PORT = int(os.environ.get("NN_PORT", "8765"))
 
@@ -79,9 +88,12 @@ def lan_ips():
 
 
 def _log(path, msg):
+    # path игнорируется намеренно: все логи (доступ + безопасность) идут
+    # в один объединённый файл all_logs.txt с разделением по секциям
     stamp = time.strftime("%Y-%m-%d %H:%M:%S")
-    with _lock, open(path, "a", encoding="utf-8") as f:
-        f.write(f"[{stamp}] {msg}\n")
+    section = "ЛОГ БЕЗОПАСНОСТИ" if "ОТКАЗ" in msg else "ЛОГ ДОСТУПА"
+    with _lock, open(ALL_LOG, "a", encoding="utf-8") as f:
+        f.write(f"[{stamp}] [{section}] {msg}\n")
 
 
 # ---------------- Белый список устройств ----------------
@@ -370,14 +382,14 @@ def cmd_demo():
     lines.append(f"HTTP {code} | cache: {body.get('cache')} | время: {body.get('ms')} мс (сеть не считалась)")
     lines.append("")
     lines.append("[ИТОГО] Телефон открывает http://<IP-компьютера>:8765/ в браузере, вставляет токен ->")
-    lines.append("        свой токен = ответы сети; чужой токен = HTTP 401; отказы в security_log.txt.")
+    lines.append("        свой токен = ответы сети; чужой токен = HTTP 401; все записи в all_logs.txt.")
     srv.shutdown()
 
     text = "\n".join(lines)
-    with open(os.path.join(BASE, "server_log.txt"), "w", encoding="utf-8") as f:
-        f.write(text + "\n")
+    # Демо-разговор тоже идёт в единый объединённый лог
+    _append_combined("СЕРВЕР ДОСТУПА (демо-разговор с устройствами)", lines)
     print(text)
-    print("\n[ЛОГ] сохранён в /workspace/server_log.txt")
+    print("\n[ЛОГ] демо добавлено в /workspace/all_logs.txt")
 
 
 if __name__ == "__main__":
