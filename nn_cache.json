@@ -46,5 +46,11 @@
     "answer": "               m = v\n    return a + b\n\ndef fact(n):\n    print(i)\n\nx = [1, 2, 3]\n",
     "source": "network",
     "cached_at": "2026-12-03 15:35:18"
+  },
+  "напиши функцию сортировки": {
+    "query": "напиши функцию сортировки",
+    "answer": "def sortefl(fib(10))\nprint(y)\n\ndef fib(n):\n        a, b = b, a + b\n    return n * fact(n - 1)\n\nfor",
+    "source": "network",
+    "cached_at": "2026-12-03 15:37:53"
   }
 }
